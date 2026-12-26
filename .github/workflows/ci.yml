@@ -1,0 +1,17 @@
+name: Build
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  sdk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build --output dist .
+      - run: test -f dist/index.js && test -f dist/index.d.ts
